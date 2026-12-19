@@ -1,0 +1,674 @@
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.LOAN              Observations          12
+                         Member Type          DATA                   Variables             74
+                         Engine               PARQUET                Indexes               0
+                         Created              12/19/2026 13:24:26    Observation Length    4808
+                         Last Modified        12/19/2026 13:24:26    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Data Set Page Size  65536
+Max Obs per Page    13
+Filename            /tmp/work/r_e759820aabab47f7ad445d4877291b2b/work/d9b75ae3-729a-4115-b9b0-28a4d5d0d2b6/loan.parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548023
+Access Permission   rw-r--r--
+File Size (bytes)   57940
+
+
+                                      Alphabetic List of Variables and Attributes
+
+           #    Variable                       Type     Len    Format     Informat    Label
+
+          57    acc_now_delinq                 Num        8               2.          借款人现在拖欠的账户数
+          24    addr_state                     Char       2               $2.         借款人所在州
+          70    all_util                       Num        8               5.1         信用额度减去所有交易的余额
+          14    annual_inc                     Num        8               12.         借款人年收入
+          54    annual_inc_joint               Num        8               9.2         与共同借款人的合并年收入
+          53    application_type               Char      10               $10.        是否为个人贷款
+          50    collections_12_mths_ex_med     Num        8               2.          12个月内的收集数量
+          45    collection_recovery_fee        Num        8               13.9        过去收集费用
+          26    delinq_2yrs                    Num        8               2.          过去2年中，逾期超过30天以上的逾期欠款的次数
+          20    desc                           Char    3988               $3988.      借款人的贷款描述
+          25    dti                            Num        8               7.          每月偿还贷款比例与每月收入的比
+          55    dti_joint                      Num        8               5.2         合并月负比
+          27    earliest_cr_line               Num        8    YYMMD7.    MONYY5.     借款人最早信用额度开发月份
+          12    emp_length                     Char       9               $9.         借款人工作年限（0到10）
+          11    emp_title                      Char      78               $78.        借款人职位
+           4    funded_amnt                    Num        8               5.          在该时间点对该贷款的总承诺额
+           5    funded_amnt_inv                Num        8               16.         投资者在该时间点对该贷款的承诺总额
+           9    grade                          Char       1               $1.         贷款等级
+          13    home_ownership                 Char       8               $8.         借款人提供的房屋所有权状态
+           1    id                             Char       8               $8.
+          66    il_util                        Num        8               5.1         所有帐户上的当前总余额与高信用/信用额度的比率
+          36    initial_list_status            Char       1               $1.         贷款的初始状态
+          72    inq_fi                         Num        8               2.          个人理财咨询数量
+          74    inq_last_12m                   Num        8               2.          过去12个月的信用查询数量
+          28    inq_last_6mths                 Num        8               2.          最近6个月的查询数量
+           8    installment                    Num        8               7.2         借款人每月还款额
+           7    int_rate                       Num        8               5.2         贷款利率
+          16    issue_d                        Num        8    YYMMD7.    MONYY5.     贷款月份
+          49    last_credit_pull_d             Num        8    YYMMD7.    MONYY5.     最近一个月LC取消了这笔贷款的信贷日期
+          47    last_pymnt_amnt                Num        8               13.2        最近收到的总付款金额
+          46    last_pymnt_d                   Num        8    YYMMD7.    MONYY5.     上个月已收到付款日期
+           3    loan_amnt                      Num        8               5.          借款人申请贷款金额
+          17    loan_status                    Char      51               $51.        贷款状态
+          69    max_bal_bc                     Num        8               6.          所有循环账户上的最大当前余额
+           2    member_id                      Char       8               $8.         借款人代号
+          29    mths_since_last_delinq         Num        8               3.          自借款人上次拖欠债务以来的月数
+          51    mths_since_last_major_derog    Num        8               3.          最近90天或更差的评分以来的月份
+          30    mths_since_last_record         Num        8               3.          自上次公开记录以来的月数
+          64    mths_since_rcnt_il             Num        8               3.          自最近的分期付款帐户开设以来的月数
+          48    next_pymnt_d                   Num        8    YYMMD7.    MONYY5.     下个月付款日期
+          31    open_acc                       Num        8               2.          未平仓交易数量
+          60    open_acc_6m                    Num        8               2.          最近6个月未平仓交易数量
+          62    open_il_12m                    Num        8               2.          过去12个月内开设的分期付款帐户数
+          63    open_il_24m                    Num        8               2.          过去24个月内开设的分期付款帐户数
+          61    open_il_6m                     Num        8               2.          当前活跃的分期交易数量
+          67    open_rv_12m                    Num        8               2.          过去12个月内开立的循环交易数量
+          68    open_rv_24m                    Num        8               2.          过去24个月内开立的循环交易数量
+          37    out_prncp                      Num        8               8.2         剩余未偿还本金总额
+          38    out_prncp_inv                  Num        8               8.2         投资者出资总额中剩余的未偿还本金总额
+          52    policy_code                    Char       1               $1.         政策
+          32    pub_rec                        Num        8               2.          贬损公共记录数量
+          21    purpose                        Char      18               $18.        贷款目的
+          18    pymnt_plan                     Char       1               $1.         是否已为贷款制定了还款计划
+          44    recoveries                     Num        8               13.6        过去总回收费用
+          33    revol_bal                      Num        8               7.          贷款周转总额
+          34    revol_util                     Num        8               5.2         循环线利用率
+          10    sub_grade                      Char       2               $2.
+           6    term                           Char      10               $10.        贷款还款月数（36或60）
+          22    title                          Char      80               $80.        贷款主题
+          35    total_acc                      Num        8               3.          借款人信用档案中当前信用额度的总数
+          65    total_bal_il                   Num        8               6.          所有分期付款账户的总余额
+          73    total_cu_tl                    Num        8               2.          金融交易数量
+          39    total_pymnt                    Num        8               16.6        迄今已收到的已付款总额
+          40    total_pymnt_inv                Num        8               8.2         投资总额中，迄今为止已付款总额
+          42    total_rec_int                  Num        8               8.2         迄今收到的利息
+          43    total_rec_late_fee             Num        8               13.9        迄今到手的滞纳金
+          41    total_rec_prncp                Num        8               8.          迄今收到的本金
+          71    total_rev_hi_lim               Num        8               7.          循环信用额度上限
+          58    tot_coll_amt                   Num        8               7.          欠款总额
+          59    tot_cur_bal                    Num        8               7.          所有帐户的当前总余额
+          19    url                            Char      69               $69.
+          15    verification_status            Char      15               $15.        收入是否核实
+          56    verification_status_joint      Char      15               $15.        共同收入是否被核实
+          23    zip_code                       Char       5               $5.         借款人邮政编码前3位
+
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              miss_id    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          miss_member_id    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                                       0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       miss_funded_amnt_inv    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                                          0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             miss_term    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           miss_int_rate    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            miss_grade    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          miss_sub_grade    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                                       0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          miss_emp_length    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        miss_home_ownership    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    11
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          miss_annual_inc    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    12
+
+                                                   The FREQ Procedure
+
+                                                                          Cumulative    Cumulative
+                     miss_verification_status    Frequency     Percent     Frequency      Percent
+                     -----------------------------------------------------------------------------
+                                            0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    13
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           miss_issue_d    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    14
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         miss_loan_status    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                        0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    15
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           miss_purpose    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    16
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             miss_dti    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    17
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         miss_delinq_2yrs    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                        0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    18
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                        miss_inq_last_6mths    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    19
+
+                                                   The FREQ Procedure
+
+                                                                            Cumulative    Cumulative
+                    miss_mths_since_last_delinq    Frequency     Percent     Frequency      Percent
+                    --------------------------------------------------------------------------------
+                                              0           4       33.33             4        33.33
+                                              1           8       66.67            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    20
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           miss_open_acc    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    21
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           miss_pub_rec    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    22
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          miss_revol_util    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    23
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          miss_total_acc    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                                       0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    24
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          miss_out_prncp    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                                       0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    25
+
+                                                   The FREQ Procedure
+
+                                                                              Cumulative    Cumulative
+                 miss_mths_since_last_major_derog    Frequency     Percent     Frequency      Percent
+                 -------------------------------------------------------------------------------------
+                                                0           4       33.33             4        33.33
+                                                1           8       66.67            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    26
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                       miss_application_type    Frequency     Percent     Frequency      Percent
+                       --------------------------------------------------------------------------
+                                           0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    27
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                       miss_annual_inc_joint    Frequency     Percent     Frequency      Percent
+                       --------------------------------------------------------------------------
+                                           1          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    28
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          miss_dti_joint    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                                       1          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    29
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                         miss_tot_coll_amt    Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                                         0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    30
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         miss_tot_cur_bal    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                        0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    31
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         miss_open_acc_6m    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                        1          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    32
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                         miss_total_bal_il    Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                                         1          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    33
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           miss_il_util    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      1          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    34
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           miss_all_util    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       1          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    35
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                       miss_total_rev_hi_lim    Frequency     Percent     Frequency      Percent
+                       --------------------------------------------------------------------------
+                                           0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    36
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          miss_loan_amnt    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                                       0          12      100.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    37
+
+                                                   The FREQ Procedure
+
+                                                          贷款月份
+
+                                                                  Cumulative    Cumulative
+                              issue_d    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              11-12             3       25.00             3        25.00
+                              12-01             1        8.33             4        33.33
+                              13-03             2       16.67             6        50.00
+                              14-10             4       33.33            10        83.33
+                              15-11             2       16.67            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    38
+
+                                                The UNIVARIATE Procedure
+                                        Variable:  funded_amnt  (在该时间点对该贷款的总承诺额)
+
+                                                        Moments
+
+                            N                          12    Sum Weights                 12
+                            Mean               12583.3333    Sum Observations        151000
+                            Std Deviation      9488.82916    Variance            90037878.8
+                            Skewness           1.15016897    Kurtosis            1.54207664
+                            Uncorrected SS     2890500000    Corrected SS         990416667
+                            Coeff Variation    75.4079138    Std Error Mean      2739.18903
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     12583.33     Std Deviation               9489
+                                 Median   11500.00     Variance                90037879
+                                 Mode     15000.00     Range                      32500
+                                                       Interquartile Range        12500
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  4.593817    Pr > |t|    0.0008
+                                    Sign           M         6    Pr >= |M|   0.0005
+                                    Signed Rank    S        39    Pr >= |S|   0.0005
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         35000
+                                                 99%              35000
+                                                 95%              35000
+                                                 90%              20000
+                                                 75% Q3           17500
+                                                 50% Median       11500
+                                                 25% Q1            5000
+                                                 10%               2500
+                                                 5%                2500
+                                                 1%                2500
+                                                 0% Min            2500
+
+
+                                                  Extreme Observations
+ 
+                                         ----Lowest----        ----Highest----
+ 
+                                         Value      Obs         Value      Obs
+
+                                          2500       10         15000        5
+                                          2500        2         15000       12
+                                          5000        6         20000        8
+                                          5000        1         20000        9
+                                          8000        7         35000       11
+
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    39
+
+                                                The UNIVARIATE Procedure
+                                             Variable:  pub_rec  (贬损公共记录数量)
+
+                                                        Moments
+
+                            N                          12    Sum Weights                 12
+                            Mean               0.33333333    Sum Observations             4
+                            Std Deviation      0.49236596    Variance            0.24242424
+                            Skewness           0.81240384    Kurtosis                 -1.65
+                            Uncorrected SS              4    Corrected SS        2.66666667
+                            Coeff Variation    147.709789    Std Error Mean      0.14213381
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.333333     Std Deviation            0.49237
+                                 Median   0.000000     Variance                 0.24242
+                                 Mode     0.000000     Range                    1.00000
+                                                       Interquartile Range      1.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  2.345208    Pr > |t|    0.0388
+                                    Sign           M         2    Pr >= |M|   0.1250
+                                    Signed Rank    S         5    Pr >= |S|   0.1250
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max             1
+                                                 99%                  1
+                                                 95%                  1
+                                                 90%                  1
+                                                 75% Q3               1
+                                                 50% Median           0
+                                                 25% Q1               0
+                                                 10%                  0
+                                                 5%                   0
+                                                 1%                   0
+                                                 0% Min               0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              0       12            0       12
+                                              0       11            1        2
+                                              0       10            1        3
+                                              0        8            1        4
+                                              0        7            1        9
+
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    40
+
+                                                   The FREQ Procedure
+
+                                                     贷款还款月数（36或60）
+
+                                                                   Cumulative    Cumulative
+                            term          Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                             36 months           2       16.67             2        16.67
+                             60 months          10       83.33            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    41
+
+                                                   The FREQ Procedure
+
+                                                          贷款等级
+
+                                                                 Cumulative    Cumulative
+                               grade    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               B               4       33.33             4        33.33
+                               C               1        8.33             5        41.67
+                               D               3       25.00             8        66.67
+                               E               2       16.67            10        83.33
+                               G               2       16.67            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    42
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             sub_grade    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             B1                  1        8.33             1         8.33
+                             B4                  3       25.00             4        33.33
+                             C1                  1        8.33             5        41.67
+                             D1                  2       16.67             7        58.33
+                             D5                  1        8.33             8        66.67
+                             E1                  1        8.33             9        75.00
+                             E5                  1        8.33            10        83.33
+                             G1                  1        8.33            11        91.67
+                             G2                  1        8.33            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    43
+
+                                                   The FREQ Procedure
+
+                                                          贷款状态
+
+                                                                    Cumulative    Cumulative
+                            loan_status    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Charged Off           6       50.00             6        50.00
+                            Current               3       25.00             9        75.00
+                            Fully Paid            3       25.00            12       100.00
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    44
+
+贷款等级       用户数
+--------------
+B            4
+C            1
+D            3
+E            2
+G            2
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    45
+
+sub_grade       用户数
+-------------------
+B1                1
+B4                3
+C1                1
+D1                2
+D5                1
+E1                1
+E5                1
+G1                1
+G2                1
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    46
+
+贷款还款月数（36或60）       用户数
+-----------------------
+ 36 months            2
+ 60 months           10
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    47
+
+贷款等级      平均金额
+--------------
+B        12000
+C         8000
+D     23333.33
+E         8750
+G         3750
+
+                                                   The Jenner System             13:24 Saturday, December 19, 2026    48
+
+贷款等级      平均利率
+--------------
+B       14.465
+C        17.72
+D     10.73333
+E         17.5
+G       13.625

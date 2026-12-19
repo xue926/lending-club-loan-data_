@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_loan_import",
+  "source_file": "数据导入程序.sas",
+  "source_blob_sha": "2544e4f0c61d25121eb5b6990432f6ae28f27e07",
+  "source_commit": "568762cd493f8d7c8163aca1e9a7d83a3bc0df38",
+  "notes": "Their PROC-free import DATA step (74 columns, informats, labels, formats) reading 12 mock loan rows from an inline datalines block instead of D:\\...\\loan.csv. Two edits: infile points at datalines, and the stray period after the open_acc_6m label is removed. Encoding converted GBK to UTF-8."
+}

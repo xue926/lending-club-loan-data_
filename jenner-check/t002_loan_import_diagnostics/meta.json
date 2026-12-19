@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_loan_import_diagnostics",
+  "source_file": "数据导入程序.sas + 数据诊断.sas",
+  "source_blob_sha": "2544e4f0c61d25121eb5b6990432f6ae28f27e07",
+  "source_commit": "568762cd493f8d7c8163aca1e9a7d83a3bc0df38",
+  "notes": "The import step (mock rows, as in t001) followed by their diagnostics script unchanged: PROC CONTENTS, both PROC SORT variants, 40 missing-value PROC FREQ checks, UNIVARIATE, PROC SQL counts/averages, funded_amnt banding. Edits: proc export outfile D:\\...\\new_loan -> new_loan.xlsx; GBK to UTF-8."
+}

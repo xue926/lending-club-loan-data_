@@ -1,0 +1,1282 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          data loan;
+4          	infile datalines firstobs=2 dsd missover;
+5          	informat    id	$ 8.
+6          				member_id $ 8.
+7          				loan_amnt 5.
+8          				funded_amnt 5.
+9          				funded_amnt_inv 16.
+10         				term $ 10.
+11         				int_rate 5.2
+12         				installment 7.2
+13         				grade $ 1.
+14         				sub_grade $ 2.
+15         				emp_title $ 78.
+16         				emp_length $ 9.
+17         				home_ownership $ 8.
+18         				annual_inc 12.
+19         				verification_status $ 15.
+20         				issue_d monyy5.
+21         				loan_status $ 51.
+22         				pymnt_plan $ 1.
+23         				url	$ 69.
+24         				desc $ 3988.
+25         				purpose $ 18.
+26         				title $ 80.
+27         				zip_code $ 5.
+28         				addr_state $ 2.
+29         				dti 7.
+30         				delinq_2yrs 2.
+31         				earliest_cr_line monyy5.
+32         				inq_last_6mths 2.
+33         				mths_since_last_delinq 3.
+34         				mths_since_last_record 3.
+35         				open_acc 2.
+36         				pub_rec 2.
+37         				revol_bal 7.
+38         				revol_util 5.2
+39         				total_acc 3.
+40         				initial_list_status $ 1.
+41         				out_prncp 8.2
+42         				out_prncp_inv 8.2
+43         				total_pymnt 16.6
+44         				total_pymnt_inv 8.2
+45         				total_rec_prncp 8.
+46         				total_rec_int 8.2
+47         				total_rec_late_fee 13.9
+48         				recoveries 13.6
+49         				collection_recovery_fee 13.9
+50         				last_pymnt_d monyy5.
+51         				last_pymnt_amnt 13.2
+52         				next_pymnt_d monyy5.
+53         				last_credit_pull_d monyy5.
+54         				collections_12_mths_ex_med 2.
+55         				mths_since_last_major_derog 3.
+56         				policy_code $ 1.
+57         				application_type $ 10.
+58         				annual_inc_joint 9.2
+59         				dti_joint 5.2
+60         				verification_status_joint $ 15.
+61         				acc_now_delinq 2.
+62         				tot_coll_amt 7.
+63         				tot_cur_bal 7.
+64         				open_acc_6m 2.
+65         				open_il_6m 2.
+66         				open_il_12m 2.
+67         				open_il_24m 2.
+68         				mths_since_rcnt_il 3.
+69         				total_bal_il 6.
+70         				il_util 5.1
+71         				open_rv_12m 2.
+72         				open_rv_24m 2.
+73         				max_bal_bc 6.
+74         				all_util 5.1
+75         				total_rev_hi_lim 7.
+76         				inq_fi 2.
+77         				total_cu_tl 2.
+78         				inq_last_12m 2.;
+79
+80         	input       id	$
+81         				member_id $
+82         				loan_amnt
+83         				funded_amnt
+84         				funded_amnt_inv
+85         				term $
+86         				int_rate
+87         				installment
+88         				grade $
+89         				sub_grade $
+90         				emp_title $
+91         				emp_length $
+92         				home_ownership $
+93         				annual_inc
+94         				verification_status $
+95         				issue_d
+96         				loan_status $
+97         				pymnt_plan $
+98         				url	$
+99         				desc $
+100        				purpose $
+101        				title $
+102        				zip_code $
+103        				addr_state $
+104        				dti
+105        				delinq_2yrs
+106        				earliest_cr_line
+107        				inq_last_6mths
+108        				mths_since_last_delinq
+109        				mths_since_last_record
+110        				open_acc
+111        				pub_rec
+112        				revol_bal
+113        				revol_util
+114        				total_acc
+115        				initial_list_status $
+116        				out_prncp
+117        				out_prncp_inv
+118        				total_pymnt
+119        				total_pymnt_inv
+120        				total_rec_prncp
+121        				total_rec_int
+122        				total_rec_late_fee
+123        				recoveries
+124        				collection_recovery_fee
+125        				last_pymnt_d
+126        				last_pymnt_amnt
+127        				next_pymnt_d
+128        				last_credit_pull_d
+129        				collections_12_mths_ex_med
+130        				mths_since_last_major_derog
+131        				policy_code $
+132        				application_type $
+133        				annual_inc_joint
+134        				dti_joint
+135        				verification_status_joint $
+136        				acc_now_delinq
+137        				tot_coll_amt
+138        				tot_cur_bal
+139        				open_acc_6m
+140        				open_il_6m
+141        				open_il_12m
+142        				open_il_24m
+143        				mths_since_rcnt_il
+144        				total_bal_il
+145        				il_util
+146        				open_rv_12m
+147        				open_rv_24m
+148        				max_bal_bc
+149        				all_util
+150        				total_rev_hi_lim
+151        				inq_fi
+152        				total_cu_tl
+153        				inq_last_12m;
+154
+155        	label	   member_id = "借款人代号"
+156        			   loan_amnt ="借款人申请贷款金额"
+157        		       funded_amnt = "在该时间点对该贷款的总承诺额"
+158        		       funded_amnt_inv = "投资者在该时间点对该贷款的承诺总额"
+159        			   term = "贷款还款月数（36或60）"
+160        			   int_rate = "贷款利率"
+161        			   installment = "借款人每月还款额"
+162        			   grade = "贷款等级"
+163        			   emp_title = "借款人职位"
+164        		       emp_length = "借款人工作年限（0到10）"
+165        			   home_ownership = "借款人提供的房屋所有权状态"
+166        		       annual_inc = "借款人年收入"
+167        			   verification_status = "收入是否核实"
+168        			   issue_d = "贷款月份"
+169        			   loan_status = "贷款状态"
+170        			   pymnt_plan = "是否已为贷款制定了还款计划"
+171        		       desc = "借款人的贷款描述"
+172        			   purpose = "贷款目的"
+173        		       title = "贷款主题"
+174        			   zip_code = "借款人邮政编码前3位"
+175        			   addr_state = "借款人所在州"
+176        			   dti = "每月偿还贷款比例与每月收入的比"
+177        		       delinq_2yrs = "过去2年中，逾期超过30天以上的逾期欠款的次数"
+178        			   earliest_cr_line = "借款人最早信用额度开发月份"
+179        		       inq_last_6mths = "最近6个月的查询数量"
+180        			   mths_since_last_delinq = "自借款人上次拖欠债务以来的月数"
+181        			   mths_since_last_record = "自上次公开记录以来的月数"
+182        			   open_acc = "未平仓交易数量"
+183        			   pub_rec = "贬损公共记录数量"
+184        			   revol_bal = "贷款周转总额"
+185        			   revol_util = "循环线利用率"
+186        			   total_acc = "借款人信用档案中当前信用额度的总数"
+187        			   initial_list_status = "贷款的初始状态"
+188        			   out_prncp = "剩余未偿还本金总额"
+189        			   out_prncp_inv = "投资者出资总额中剩余的未偿还本金总额"
+190        			   total_pymnt = "迄今已收到的已付款总额"
+191        			   total_pymnt_inv = "投资总额中，迄今为止已付款总额"
+192        			   total_rec_prncp = "迄今收到的本金"
+193        			   total_rec_int = "迄今收到的利息"
+194        			   total_rec_late_fee = "迄今到手的滞纳金"
+195        			   recoveries = "过去总回收费用"
+196        			   collection_recovery_fee = "过去收集费用"
+197        			   last_pymnt_d = "上个月已收到付款日期"
+198        			   last_pymnt_amnt = "最近收到的总付款金额"
+199        			   next_pymnt_d = "下个月付款日期"
+200        			   last_credit_pull_d = "最近一个月LC取消了这笔贷款的信贷日期"
+201        			   collections_12_mths_ex_med = "12个月内的收集数量"
+202        			   mths_since_last_major_derog = "最近90天或更差的评分以来的月份"
+203        			   policy_code = "政策"
+204        			   application_type = "是否为个人贷款"
+205        			   annual_inc_joint = "与共同借款人的合并年收入"
+206        			   dti_joint = "合并月负比"
+207        			   verification_status_joint = "共同收入是否被核实"
+208        			   acc_now_delinq = "借款人现在拖欠的账户数"
+209        			   tot_coll_amt = "欠款总额"
+210        			   tot_cur_bal = "所有帐户的当前总余额"
+211        			   open_acc_6m = "最近6个月未平仓交易数量"
+212        			   open_il_6m = "当前活跃的分期交易数量"
+213        			   open_il_12m = "过去12个月内开设的分期付款帐户数"
+214        			   open_il_24m = "过去24个月内开设的分期付款帐户数"
+215        			   mths_since_rcnt_il = "自最近的分期付款帐户开设以来的月数"
+216        			   total_bal_il = "所有分期付款账户的总余额"
+217        			   il_util = "所有帐户上的当前总余额与高信用/信用额度的比率"
+218        			   open_rv_12m = "过去12个月内开立的循环交易数量"
+219        			   open_rv_24m = "过去24个月内开立的循环交易数量"
+220        			   max_bal_bc = "所有循环账户上的最大当前余额"
+221        			   all_util = "信用额度减去所有交易的余额"
+222        			   total_rev_hi_lim = "循环信用额度上限"
+223        			   inq_fi = "个人理财咨询数量"
+224        			   total_cu_tl = "金融交易数量"
+225        			   inq_last_12m = "过去12个月的信用查询数量"
+226        		       ;
+227        	format		issue_d yymmd7.
+228        				earliest_cr_line yymmd7.
+229        				last_pymnt_d yymmd7.
+230        				next_pymnt_d yymmd7.
+231        				last_credit_pull_d yymmd7.;
+232        	datalines;
+246        ;
+247        run;
+
+NOTE: The data set WORK.LOAN has 12 observations and 74 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+248
+249        proc contents data=loan;
+250        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+251        proc sort data=loan nodup out=n_loan;
+252        by _all_;
+253        run;
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: 0 duplicate observations were deleted.
+NOTE: The data set WORK.N_LOAN has 12 observations and 74 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+254        proc sort data=loan out=n_loan nodupkey;
+255        by id;
+256        run;
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.N_LOAN has 12 observations and 74 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+257
+258        data test1;
+259        	set loan;
+260        	miss_id=(id=' ');
+261        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST1 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+262        proc freq data=test1;
+263        tables miss_id;
+264        run;
+NOTE: There were 12 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+265
+266
+267        data test2;
+268        	set loan;
+269        	miss_member_id=(member_id=' ');
+270        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST2 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+271        proc freq data=test2;
+272        tables miss_member_id;
+273        run;
+NOTE: There were 12 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+274
+275
+276        data test3;
+277        	set loan;
+278        	miss_funded_amnt_inv=(funded_amnt_inv=.);
+279        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST3 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+280        proc freq data=test3;
+281        tables miss_funded_amnt_inv;
+282        run;
+NOTE: There were 12 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+283
+284        data test4;
+285        	set loan;
+286        	miss_term=(term=' ');
+287        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST4 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+288        proc freq data=test4;
+289        tables miss_term;
+290        run;
+NOTE: There were 12 observations read from the data set WORK.TEST4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+291
+292
+293        data test5;
+294        	set loan;
+295        	miss_int_rate=(int_rate=.);
+296        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST5 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+297        proc freq data=test5;
+298        tables miss_int_rate;
+299        run;
+NOTE: There were 12 observations read from the data set WORK.TEST5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+300
+301
+302        data test1;
+303        	set loan;
+304        	miss_grade=(grade='');
+305        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST1 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+306        proc freq data=test1;
+307        tables miss_grade;
+308        run;
+NOTE: There were 12 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+309
+310
+311        data test2;
+312        	set loan;
+313        	miss_sub_grade=(sub_grade='');
+314        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST2 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+315        proc freq data=test2;
+316        tables miss_sub_grade;
+317        run;
+NOTE: There were 12 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+318
+319
+320        data test3;
+321        	set loan;
+322        	miss_emp_length=(emp_length='');
+323        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST3 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+324        proc freq data=test3;
+325        tables miss_emp_length;
+326        run;
+NOTE: There were 12 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+327
+328
+329        data test4;
+330        	set loan;
+331        	miss_home_ownership=(home_ownership='');
+332        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST4 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+333        proc freq data=test4;
+334        tables miss_home_ownership;
+335        run;
+NOTE: There were 12 observations read from the data set WORK.TEST4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+336
+337
+338        data test5;
+339        	set loan;
+340        	miss_annual_inc=(annual_inc=.);
+341        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST5 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+342        proc freq data=test5;
+343        tables miss_annual_inc;
+344        run;
+NOTE: There were 12 observations read from the data set WORK.TEST5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+345
+346
+347        data test1;
+348        	set loan;
+349        	miss_verification_status=(verification_status='');
+350        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST1 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+351        proc freq data=test1;
+352        tables miss_verification_status;
+353        run;
+NOTE: There were 12 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+354
+355        data test2;
+356        	set loan;
+357        	miss_issue_d=(issue_d=.);
+358        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST2 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+359        proc freq data=test2;
+360        tables miss_issue_d;
+361        run;
+NOTE: There were 12 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+362
+363
+364        data test3;
+365        	set loan;
+366        	miss_loan_status=(loan_status='');
+367        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST3 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+368        proc freq data=test3;
+369        tables miss_loan_status;
+370        run;
+NOTE: There were 12 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+371
+372
+373        data test4;
+374        	set loan;
+375        	miss_purpose=(purpose='');
+376        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST4 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+377        proc freq data=test4;
+378        tables miss_purpose;
+379        run;
+NOTE: There were 12 observations read from the data set WORK.TEST4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+380
+381
+382        data test5;
+383        	set loan;
+384        	miss_dti=(dti=.);
+385        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST5 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+386        proc freq data=test5;
+387        tables miss_dti;
+388        run;
+NOTE: There were 12 observations read from the data set WORK.TEST5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+389
+390
+391
+392        data test1;
+393        	set loan;
+394        	miss_delinq_2yrs=(delinq_2yrs=.);
+395        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST1 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+396        proc freq data=test1;
+397        tables miss_delinq_2yrs;
+398        run;
+NOTE: There were 12 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+399
+400
+401        data test2;
+402        	set loan;
+403        	miss_inq_last_6mths=(inq_last_6mths=.);
+404        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST2 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+405        proc freq data=test2;
+406        tables miss_inq_last_6mths;
+407        run;
+NOTE: There were 12 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+408
+409
+410        data test3;
+411        	set loan;
+412        	miss_mths_since_last_delinq=(mths_since_last_delinq=.);
+413        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST3 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+414        proc freq data=test3;
+415        tables miss_mths_since_last_delinq;
+416        run;
+NOTE: There were 12 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+417
+418
+419        data test4;
+420        	set loan;
+421        	miss_open_acc=(open_acc=.);
+422        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST4 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+423        proc freq data=test4;
+424        tables miss_open_acc;
+425        run;
+NOTE: There were 12 observations read from the data set WORK.TEST4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+426
+427
+428        data test5;
+429        	set loan;
+430        	miss_pub_rec=(pub_rec=.);
+431        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST5 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+432        proc freq data=test5;
+433        tables miss_pub_rec;
+434        run;
+NOTE: There were 12 observations read from the data set WORK.TEST5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+435
+436
+437
+438        data test1;
+439        	set loan;
+440        	miss_revol_util=(revol_util=.);
+441        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST1 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+442        proc freq data=test1;
+443        tables miss_revol_util;
+444        run;
+NOTE: There were 12 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+445
+446
+447        data test2;
+448        	set loan;
+449        	miss_total_acc=(total_acc=.);
+450        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST2 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+451        proc freq data=test2;
+452        tables miss_total_acc;
+453        run;
+NOTE: There were 12 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+454
+455
+456        data test3;
+457        	set loan;
+458        	miss_out_prncp=(out_prncp=.);
+459        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST3 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+460        proc freq data=test3;
+461        tables miss_out_prncp;
+462        run;
+NOTE: There were 12 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+463
+464        data test4;
+465        	set loan;
+466        	miss_mths_since_last_major_derog=(mths_since_last_major_derog=.);
+467        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST4 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+468        proc freq data=test4;
+469        tables miss_mths_since_last_major_derog;
+470        run;
+NOTE: There were 12 observations read from the data set WORK.TEST4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+471
+472
+473        data test5;
+474        	set loan;
+475        	miss_application_type=(application_type='');
+476        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST5 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+477        proc freq data=test5;
+478        tables miss_application_type;
+479        run;
+NOTE: There were 12 observations read from the data set WORK.TEST5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+480
+481
+482        data test1;
+483        	set loan;
+484        	miss_annual_inc_joint=(annual_inc_joint=.);
+485        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST1 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+486        proc freq data=test1;
+487        tables miss_annual_inc_joint;
+488        run;
+NOTE: There were 12 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+489
+490
+491        data test2;
+492        	set loan;
+493        	miss_dti_joint=(dti_joint=.);
+494        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST2 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+495        proc freq data=test2;
+496        tables miss_dti_joint;
+497        run;
+NOTE: There were 12 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+498
+499
+500        data test3;
+501        	set loan;
+502        	miss_tot_coll_amt=(tot_coll_amt=.);
+503        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST3 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+504        proc freq data=test3;
+505        tables miss_tot_coll_amt;
+506        run;
+NOTE: There were 12 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+507
+508        data test4;
+509        	set loan;
+510        	miss_tot_cur_bal=(tot_cur_bal=.);
+511        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST4 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+512        proc freq data=test4;
+513        tables miss_tot_cur_bal;
+514        run;
+NOTE: There were 12 observations read from the data set WORK.TEST4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+515
+516
+517        data test5;
+518        	set loan;
+519        	miss_open_acc_6m=(open_acc_6m='');
+520        	run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      519:32
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST5 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+521        proc freq data=test5;
+522        tables miss_open_acc_6m;
+523        run;
+NOTE: There were 12 observations read from the data set WORK.TEST5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+524
+525
+526
+527        data test1;
+528        	set loan;
+529        	miss_total_bal_il=(total_bal_il=.);
+530        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST1 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+531        proc freq data=test1;
+532        tables miss_total_bal_il;
+533        run;
+NOTE: There were 12 observations read from the data set WORK.TEST1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+534
+535
+536        data test2;
+537        	set loan;
+538        	miss_il_util=(il_util=.);
+539        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST2 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+540        proc freq data=test2;
+541        tables miss_il_util;
+542        run;
+NOTE: There were 12 observations read from the data set WORK.TEST2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+543
+544
+545        data test3;
+546        	set loan;
+547        	miss_all_util=(all_util=.);
+548        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST3 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+549        proc freq data=test3;
+550        tables miss_all_util;
+551        run;
+NOTE: There were 12 observations read from the data set WORK.TEST3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+552
+553
+554        data test4;
+555        	set loan;
+556        	miss_total_rev_hi_lim=(total_rev_hi_lim=.);
+557        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST4 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+558        proc freq data=test4;
+559        tables miss_total_rev_hi_lim;
+560        run;
+NOTE: There were 12 observations read from the data set WORK.TEST4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+561
+562        data test5;
+563        	set loan;
+564        	miss_loan_amnt=(loan_amnt=.);
+565        	run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.TEST5 has 12 observations and 75 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+566        proc freq data=test5;
+567        tables miss_loan_amnt;
+568        run;
+NOTE: There were 12 observations read from the data set WORK.TEST5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+569
+570
+571        data n_loan;
+572        set loan(keep=id 	member_id 	funded_amnt 	term 	int_rate 	grade
+573        sub_grade 		emp_length 		home_ownership 		annual_inc 		verification_status
+574        issue_d 	loan_status 	loan_amnt 		purpose 	dti 	delinq_2yrs inq_last_6mths
+575        open_acc 	pub_rec 	revol_util 		total_acc out_prncp
+576        application_type 		tot_cur_bal 	tot_coll_amt
+577        total_rev_hi_lim);
+578        run;
+
+NOTE: There were 12 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.N_LOAN has 12 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+579
+580        proc export data=n_loan
+581        	outfile='new_loan.xlsx'
+582        	dbms=xlsx
+583        	replace;
+584        	run;
+NOTE: The export data set has 12 observations and 27 variables.
+NOTE: "new_loan.xlsx" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+585
+586        proc freq data=n_loan;
+587        tables issue_d;
+588        format issue_d yymmd6.;
+589        run;
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+590
+591
+592        proc univariate data=n_loan;
+593        var funded_amnt;
+594        run;
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+595
+596
+597        proc univariate data=n_loan;
+598        var pub_rec;
+599        run;
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+600
+601        proc freq data=n_loan;
+602        tables term;
+603        run;
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+604
+605        proc freq data=n_loan;
+606        tables grade;
+607        run;
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+608
+609        proc freq data=n_loan;
+610        tables sub_grade;
+611        run;
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+612
+613        proc freq data=n_loan;
+614        tables loan_status;
+615        run;
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+616
+617        proc sql ;
+618        select grade,count(member_id) as 用户数
+619        from n_loan
+620        group by grade
+621        ;
+622        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+623
+624        proc sql ;
+625        select sub_grade,count(member_id) as 用户数
+626        from n_loan
+627        group by sub_grade
+628        ;
+629        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+630
+631
+632        proc sql;
+633        select term,count(member_id) as 用户数
+634        from n_loan
+635        group by term
+636        ;
+637        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+638
+639        data test;
+640        set n_loan;
+641        length funded_amnt_type $ 11.;
+642        if funded_amnt LE 1000 then funded_amnt_type='1000以下';
+643        else if funded_amnt LE 3000 then funded_amnt_type='1000-3000';
+644        else if funded_amnt LE 5000 then funded_amnt_type='3000-5000';
+645        else if funded_amnt LE 7000 then funded_amnt_type='5000-7000';
+646        else if funded_amnt LE 10000 then funded_amnt_type='7000-10000';
+647        else if funded_amnt LE 13000 then funded_amnt_type='10000-13000';
+648        else if funded_amnt LE 15000 then funded_amnt_type='13000-15000';
+649        else if funded_amnt LE 18000 then funded_amnt_type='15000-18000';
+650        else if funded_amnt LE 21000 then funded_amnt_type='18000-21000';
+651        else if funded_amnt LE 24000 then funded_amnt_type='21000-24000';
+652        else if funded_amnt LE 270000 then funded_amnt_type='24000-27000';
+653        else if funded_amnt LE 30000 then funded_amnt_type='27000-30000';
+654        else if funded_amnt LE 33000 then funded_amnt_type='30000-33000';
+655        else funded_amnt_type='33000-35000';
+656        run;
+
+NOTE: There were 12 observations read from the data set WORK.N_LOAN.
+NOTE: The data set WORK.TEST has 12 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+657
+658        proc sql;
+659        select grade,avg(funded_amnt) as 平均金额
+660        from n_loan
+661        group by grade
+662        ;
+663        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+664
+665        proc sql;
+666        select grade,avg(int_rate) as 平均利率
+667        from n_loan
+668        group by grade
+669        ;
+670        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+671
+672
+673
+674
+675
+676
+677
+678
+679
+680
+681
+682
+683
+684
